@@ -1,11 +1,10 @@
 #pragma once
 #include <cstdint>
-#include <iostream>
 
-using byte = uint8_t;
-using word = uint16_t;
-using dword = uint32_t;
+using Byte = std::uint8_t;
+using Word = std::uint16_t;
+using Dword = std::uint32_t;
 
-using sbyte = int8_t;
-using sword = int16_t;
-using sdword = int32_t;
+using Sbyte = std::int8_t;
+using Sword = std::int16_t;
+using SDword = std::int32_t;

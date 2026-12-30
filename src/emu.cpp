@@ -2,7 +2,7 @@
 #include "emu.h"
 #include "types.h"
 
-const byte chip8_fontset[80] = {
+const Byte chip8_fontset[80] = {
     0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
     0x20, 0x60, 0x20, 0x20, 0x70, // 1
     0xF0, 0x10, 0xF0, 0x80, 0xF0, // 2
@@ -20,3 +20,36 @@ const byte chip8_fontset[80] = {
     0xF0, 0x80, 0xF0, 0x80, 0xF0, // E
     0xF0, 0x80, 0xF0, 0x80, 0x80  // F
 };
+
+Chip8::Chip8(){
+    for (int i=0;i<80;i++){
+        memory[i] = chip8_fontset[i];
+    }
+}
+
+void Chip8::clearDisplay(){
+    for (int i=0;i<64;i++){
+        for (int j=0;j<32;j++){
+            display[i][j] = 0;
+        }
+    }
+}
+
+void Chip8::push(Word address){
+    if (SP >= 16){
+        std::cout << "Pilha cheia" << std::endl;
+        return;
+    }
+
+    pilha[SP] = address;
+    SP++;
+}
+
+Word Chip8::pop(){
+    if (SP == 0){
+        std::cout << "Pilha vazia" << std::endl;
+        return;
+    }
+    SP--;
+    return pilha[SP];
+}
