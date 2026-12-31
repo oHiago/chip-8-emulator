@@ -53,3 +53,12 @@ Word Chip8::pop(){
     SP--;
     return pilha[SP];
 }
+
+void Chip8::CicloBusca(){
+    // busca
+    Word instrucao;
+    instrucao = memory[PC];
+    instrucao = (instrucao << 8);
+    instrucao = (instrucao|memory[PC+1]);  
+    PC+=2;
+}

@@ -11,8 +11,11 @@ private:
     Byte display[64][32];
     Word pilha[16];
     Byte SP = 0;
+    Word PC = 0x200;
+
 
     void clearDisplay();
     void push(Word address);
     Word pop();
+    void CicloBusca();
 };
